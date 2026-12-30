@@ -851,3 +851,39 @@ mark {
 .toc li a[href="#scanner"] { --c: var(--r3); --ct: var(--r3t); }
 .toc li a[href="#ship"] { --c: var(--r4); --ct: var(--r4t); }
 .toc li a:is([href="#problem"], [href="#testing"], [href="#learned"]) { --c: initial; --ct: initial; }
+
+/* app pages: screenshot, facts column, short write-up */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.75rem; }
+.actions > a:not(.button) { font-size: .95rem; }
+
+.shot { max-width: var(--wide); margin: 0 auto; padding: 0 1rem; }
+.shot img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--rule); border-radius: 12px;
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / .35);
+}
+.shot figcaption { margin-top: .85rem; font-size: .875rem; line-height: 1.6; color: var(--ink-2); max-width: var(--measure); }
+
+.facts { margin: 0; font-size: .875rem; line-height: 1.5; }
+.facts div { padding: .7rem 0; border-top: 1px solid var(--rule); }
+.facts div:first-child { border-top: 0; padding-top: 0; }
+.facts dt { color: var(--ink-2); }
+.facts dd { margin: 0; font-weight: 500; }
+
+@media (max-width: 1039px) {
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem 1.5rem; }
+  .facts div, .facts div:first-child { border-top: 1px solid var(--rule); padding: .7rem 0 0; }
+}
+@media (min-width: 1040px) { .facts { position: sticky; top: 6rem; align-self: start; } }
+
+.entry-co .co-tile.app { overflow: hidden; }
+.entry-co .co-tile.app img { width: 100%; height: 100%; }
+
+/* room for two nav links on the narrowest phones */
+@media (max-width: 370px) {
+  .site-inner { gap: .5rem; }
+  .brand-photo { display: none; }
+  .site nav a { padding-inline: .4rem; }
+}
+
+.writing + .writing { margin-top: 4rem; }
